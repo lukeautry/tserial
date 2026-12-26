@@ -1,5 +1,5 @@
 import { RootValue } from "../common/types";
-import { relative, dirname, join, basename } from "path";
+import { relative, dirname, join, basename, sep } from "path";
 import { LINE_BREAK } from "../common/constants";
 
 interface IRenderImportsParams {
@@ -22,7 +22,9 @@ export const renderImports = ({
     let relativePath = join(
       relative(dirname(expectedOutputPath), dirname(importPath)),
       basename(importPath)
-    );
+    )
+      .split(sep)
+      .join("/");
     if (!relativePath.startsWith(".")) {
       relativePath = `./${relativePath}`;
     }
